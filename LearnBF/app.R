@@ -1125,7 +1125,7 @@ server <- function(input, output, session) {
                        scale.t = 1,        scale.t.tab4 = 1, 
                        df.t = 1,           df.t.tab4 = 1, 
                        BF10.01 = "BF10",   BF10.01.tab4 = "BF10", 
-                       priorprob0 = 50,    priorprob1.tab4 = 50, 
+                       priorprob0 = 50,    priorprob0.tab4 = 50, 
                        priorprob1 = 50,    priorprob1.tab4 = 51
   )
   
@@ -1147,7 +1147,7 @@ server <- function(input, output, session) {
     rv$scale.t      <- input$scale.t;       rv$scale.t.tab4 <- input$scale.t; 
     rv$df.t         <- input$df.t;          rv$df.t.tab4 <- input$df.t; 
     rv$BF10.01      <- input$BF10.01;       rv$BF10.01.tab4 <- input$BF10.01; 
-    rv$priorprob0   <- input$priorprob0;    rv$priorprob1.tab4 <- input$priorprob0; 
+    rv$priorprob0   <- input$priorprob0;    rv$priorprob0.tab4 <- input$priorprob0; 
     rv$priorprob1   <- input$priorprob1;    rv$priorprob1.tab4 <- input$priorprob1;
     # 
     updateNumericInput(session, 'mean1.tab2', value = rv$mean1); updateNumericInput(session, 'mean1.tab4', value = rv$mean1)
@@ -1205,7 +1205,7 @@ server <- function(input, output, session) {
     rv$scale.t      <- input$scale.t.tab4;       rv$scale.t.tab4 <- input$scale.t.tab4;
     rv$df.t         <- input$df.t.tab4;          rv$df.t.tab4 <- input$df.t.tab4;
     rv$BF10.01      <- input$BF10.01.tab4;       rv$BF10.01.tab4 <- input$BF10.01.tab4;
-    rv$priorprob0   <- input$priorprob0.tab4;    rv$priorprob1.tab4 <- input$priorprob0.tab4;
+    rv$priorprob0   <- input$priorprob0.tab4;    rv$priorprob0.tab4 <- input$priorprob0.tab4;
     rv$priorprob1   <- input$priorprob1.tab4;    rv$priorprob1.tab4 <- input$priorprob1.tab4;
     # 
     updateNumericInput(session, 'mean1', value = rv$mean1); updateNumericInput(session, 'mean1.tab2', value = rv$mean1)
