@@ -34,6 +34,8 @@ t.test.summ <- function(m1, m2, sd1, sd2, n1, n2, alternative = "H1.diff0")
 source("R_scripts/BayesFactors.R")
 # Load setSliderColor(), which is soon to be deprecated from shinyWidgets:
 source("R_scripts/setSliderColor.R")
+# Load tbl_html(), which builds the HTML tables:
+source("R_scripts/tbl_html.R")
 
 # Load BOOST's non-central t (better precision and less warnings than R's):
 # https://stackoverflow.com/questions/39183938/rs-t-distribution-says-full-precision-may-not-have-been-achieved
