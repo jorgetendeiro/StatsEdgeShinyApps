@@ -128,14 +128,16 @@ BF.df1B.reactive <- renderText({
     check.names = FALSE)
   colnames(tab) <- NULL
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'l') %>%
-    row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-    row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;", background = "#005E3C1A") %>%
-    row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-    row_spec(5, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>%
-    kable_styling(full_width = FALSE)
+  tbl_html(
+    tab, 
+    align   = "l",
+    row_css = c(
+      "border-top: 2px solid; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px; background-color: #005E3C1A;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 output$BF.df1B <- renderUI({
   tagList(
@@ -149,8 +151,7 @@ output$BF.df1B <- renderUI({
   )
 })
 
-# For the merged cells in the table below to work, I need to install this after each R updating of packages:
-# remotes::install_github('haozhu233/kableExtra')
+# Table with merged cells:
 output$BF.df2 <- function() {
   tab <- data.frame(
     if (rv$BF10.01 == "BF10") c(paste0("$", rv$priorprob1 / 100, "$"), paste0("$", rv$priorprob0 / 100, "$")) else c(paste0("$", rv$priorprob0 / 100, "$"), paste0("$", rv$priorprob1 / 100, "$")),
@@ -174,17 +175,18 @@ output$BF.df2 <- function() {
     "$\\text{Probability}$",
     paste0("$\\text{Posterior odds}$"))
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    add_header_above(c("", "$\\text{A priori}$" = 2, "", "$\\text{A posteriori}$" = 2), bold = FALSE, extra_css = "border-bottom: 2px solid;", line = FALSE, escape = TRUE) %>% 
-    kable_styling(full_width = FALSE) %>%
-    column_spec(3, extra_css = "border-bottom: 2px solid;") %>%  
-    column_spec(4, extra_css = "border-bottom: 2px solid;") %>%  
-    column_spec(6, extra_css = "border-bottom: 2px solid;") %>%  
-    collapse_rows(columns = c(3, 4, 6)) %>%
-    row_spec(0, extra_css = "border-bottom: 1px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-bottom: 2px solid; padding: 3px; border-top: 1px solid white")
+  tbl_html(
+    tab, 
+    col.names        = colnames(tab), 
+    row.names        = rownames(tab), 
+    align            = "c",
+    header_above     = c("", "$\\text{A priori}$" = 2, "", "$\\text{A posteriori}$" = 2),
+    header_above_css = "border-bottom: 2px solid;",
+    col_css          = c("3" = "border-bottom: 2px solid;", "4" = "border-bottom: 2px solid;", "6" = "border-bottom: 2px solid;"),
+    merge_cols       = c(3, 4, 6),
+    header_css       = "border-bottom: 1px solid; background-color: #005E3C1A;",
+    row_css          = c("padding: 3px;", "border-bottom: 2px solid; padding: 3px; border-top: 1px solid white;")
+  )
 } 
 
 output$BFint1 <- renderUI({
