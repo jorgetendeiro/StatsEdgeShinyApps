@@ -95,12 +95,15 @@ kim.out.topic1.df1.reactive <- renderText({
     "$\\text{Posterior odds}$"
   )
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    add_header_above(c("$\\text{A priori}$" = 3, "", "", "", "$\\text{A posteriori}$" = 1), bold = FALSE, extra_css = "border-bottom: 1px solid black;", line = FALSE, escape = TRUE) %>%
-    row_spec(0, extra_css = "border-top: 2px solid; border-bottom: 1px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "border-bottom: 2px solid; border-top: 1px solid; padding: 3px;") %>% 
-    kable_styling(full_width = FALSE)
+  tbl_html(
+    tab, 
+    col.names = colnames(tab), 
+    align = "c",
+    header_above     = c("$\\text{A priori}$" = 3, "", "", "", "$\\text{A posteriori}$" = 1),
+    header_above_css = "border-bottom: 1px solid black;",
+    header_css       = "border-top: 2px solid; border-bottom: 1px solid; background-color: #005E3C1A;",
+    row_css          = "border-bottom: 2px solid; border-top: 1px solid; padding: 3px;"
+  )
 })
 output$kim.out.topic1.df1 <- renderUI({
   tagList(
@@ -568,25 +571,29 @@ kim.out.topic2.df1.reactive <- renderText({
     )
     colnames(tab) <- NULL
     
-    tab %>%
-      knitr::kable("html", escape = FALSE, align = 'l') %>%
-      row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-      row_spec(2, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(3, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(5, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(6, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>%
-      kable_styling(full_width = FALSE)
+    tbl_html(
+      tab, 
+      align   = "l",
+      row_css = c(
+        "border-top: 2px solid; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+    )
   } else if (rv$H1hyp == "H1.point") 
   {
     colnames(tab) <- NULL
     
-    tab %>%
-      knitr::kable("html", escape = FALSE, align = 'l') %>%
-      row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-      row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(3, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>%
-      kable_styling(full_width = FALSE)
+    tbl_html(
+      tab, 
+      align   = "l",
+      row_css = c(
+        "border-top: 2px solid; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+    )
   } else if (rv$H1hyp == "H1.larger0") 
   {
     den.H0 <- integrate(function(x) prior(x), -Inf, 0)[[1]]
@@ -606,18 +613,20 @@ kim.out.topic2.df1.reactive <- renderText({
     colnames(tab) <- NULL
     rownames(tab) <- NULL
     
-    tab %>%
-      knitr::kable("html", escape = FALSE, align = 'l') %>%
-      row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-      row_spec(2, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(5, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(6, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(7, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(8, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(9, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>%
-      kable_styling(full_width = FALSE)
+    tbl_html(
+      tab, 
+      align   = "l",
+      row_css = c(
+        "border-top: 2px solid; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+    )
   } else
   {
     den.H0 <- integrate(function(x) prior(x), 0, Inf)[[1]]
@@ -637,18 +646,20 @@ kim.out.topic2.df1.reactive <- renderText({
     colnames(tab) <- NULL
     rownames(tab) <- NULL
     
-    tab %>%
-      knitr::kable("html", escape = FALSE, align = 'l') %>%
-      row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-      row_spec(2, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(5, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(6, extra_css = "border-top: 1px solid black; padding: 3px;") %>%
-      row_spec(7, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(8, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-      row_spec(9, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>%
-      kable_styling(full_width = FALSE)
+    tbl_html(
+      tab, 
+      align   = "l",
+      row_css = c(
+        "border-top: 2px solid; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid black; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-top: 1px solid white; padding: 3px;",
+        "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+    )
   }
 })
 output$kim.out.topic2.df1 <- renderUI({
@@ -728,15 +739,18 @@ kim.out.topic3.df1.reactive <- renderText({
     paste0("$BF_{", substr(rv$BF10.01, 3, 4), "}$")
   )
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'lclcc') %>%
-    # add_header_above(c("$\\text{Hypotheses}$" = 3, "", ""), bold = FALSE, extra_css = "border-bottom: 1px solid black;", line = FALSE, escape = TRUE) %>%
-    kable_styling(full_width = FALSE) %>% 
-    column_spec(6, extra_css = "border-bottom: 2px solid;") %>%  
-    collapse_rows(columns = c(6)) %>%
-    row_spec(0, extra_css = "border-top: 2px solid; border-bottom: 1px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  tbl_html(
+    tab, 
+    col.names  = colnames(tab), 
+    row.names  = rownames(tab), 
+    align      = "lclcc",
+    col_css    = c("6" = "border-bottom: 2px solid;"),
+    merge_cols = 6,
+    header_css = "border-top: 2px solid; border-bottom: 1px solid; background-color: #005E3C1A;",
+    row_css    = c(
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 output$kim.out.topic3.df1 <- renderUI({
   tagList(
@@ -881,11 +895,11 @@ kim.out.topic5.df1.reactive <- renderText({
     paste0("$BF_{", substr(rv$BF10.01, 3, 4), "}$"), 
     paste0("$\\text{Cohen's }d$"))
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    row_spec(0, extra_css = "border-top: 2px solid; border-bottom: 1px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "border-bottom: 2px solid; border-top: 1px solid; padding: 3px;") %>%
-    kable_styling(full_width = FALSE)
+  tbl_html(
+    tab, col.names = colnames(tab), 
+    align          = "c",
+    header_css     = "border-top: 2px solid; border-bottom: 1px solid; background-color: #005E3C1A;",
+    row_css        = "border-bottom: 2px solid; border-top: 1px solid; padding: 3px;")
 })
 output$kim.out.topic5.df1 <- renderUI({
   tagList(
@@ -967,16 +981,21 @@ kim.out.topic7.df1 <- renderText({
   colnames(tab) <- c("$BF_{10}$", 
                      "$\\text{Strength of evidence against }\\mathcal{H}_0$")
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    add_header_above(c("$\\text{Jeffreys (1961).}$" = 2), bold = FALSE, extra_css = "border-bottom: 1px solid black;", line = FALSE, escape = TRUE, align = 'l') %>%
-    kable_styling(full_width = FALSE) %>% 
-    row_spec(0, extra_css = "border-bottom: 1px solid; border-top: 2px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(5, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") 
+  tbl_html(
+    tab, 
+    col.names          = colnames(tab), 
+    align              = "c",
+    header_above       = c("$\\text{Jeffreys (1961).}$" = 2),
+    header_above_css   = "border-bottom: 1px solid black;",
+    header_above_align = "l",
+    header_css         = "border-bottom: 1px solid; border-top: 2px solid; background-color: #005E3C1A;",
+    row_css            = c(
+      "padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 
 kim.out.topic7.df2 <- renderText({
@@ -990,15 +1009,20 @@ kim.out.topic7.df2 <- renderText({
   colnames(tab) <- c("$BF_{10}$", 
                      "$\\text{Strength of evidence against }\\mathcal{H}_0$")
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    add_header_above(c("$\\text{Kass and Raftery (1995).}$" = 2), bold = FALSE, extra_css = "border-bottom: 1px solid black;", line = FALSE, escape = TRUE, align = 'l') %>%
-    kable_styling(full_width = FALSE) %>% 
-    row_spec(0, extra_css = "border-bottom: 1px solid; border-top: 2px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(4, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") 
+  tbl_html(
+    tab, 
+    col.names          = colnames(tab), 
+    align              = "c",
+    header_above       = c("$\\text{Kass and Raftery (1995).}$" = 2),
+    header_above_css   = "border-bottom: 1px solid black;",
+    header_above_align = "l",
+    header_css         = "border-bottom: 1px solid; border-top: 2px solid; background-color: #005E3C1A;",
+    row_css            = c(
+      "padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 
 kim.out.topic7.df3 <- renderText({
@@ -1012,16 +1036,21 @@ kim.out.topic7.df3 <- renderText({
   colnames(tab) <- c("$BF_{10}$", 
                      "$\\text{Strength of evidence against }\\mathcal{H}_0$")
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    add_header_above(c("$\\text{Lee and Wagenmakers (2014).}$" = 2), bold = FALSE, extra_css = "border-bottom: 1px solid black;", line = FALSE, escape = TRUE, align = 'l') %>% 
-    kable_styling(full_width = FALSE) %>% 
-    row_spec(0, extra_css = "border-bottom: 1px solid; border-top: 2px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(5, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") 
+  tbl_html(
+    tab, 
+    col.names          = colnames(tab), 
+    align              = "c",
+    header_above       = c("$\\text{Lee and Wagenmakers (2014).}$" = 2),
+    header_above_css   = "border-bottom: 1px solid black;",
+    header_above_align = "l",
+    header_css         = "border-bottom: 1px solid; border-top: 2px solid; background-color: #005E3C1A;",
+    row_css            = c(
+      "padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 
 output$kim.out.topic7.part2 <- renderUI({
@@ -1070,13 +1099,16 @@ kim.out.topic7.df4.reactive <- renderText({
   
   colnames(tab) <- c("$\\text{Classification}$", paste0("$BF_{", substr(rv$BF10.01, 3, 4), "} = ", round(BF(), 3), "$"))
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'c') %>%
-    row_spec(0, extra_css = "border-top: 2px solid; border-bottom: 1px solid;", background = "#005E3C1A") %>%
-    row_spec(1, extra_css = "border-top: 1px solid; padding: 3px;") %>% 
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>% 
-    row_spec(3, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;") %>% 
-    kable_styling(full_width = FALSE)
+  tbl_html(
+    tab, 
+    col.names  = colnames(tab), 
+    align      = "c",
+    header_css = "border-top: 2px solid; border-bottom: 1px solid; background-color: #005E3C1A;",
+    row_css    = c(
+      "border-top: 1px solid; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;")
+  )
 })
 output$kim.out.topic7.df4 <- renderUI({
   tagList(
