@@ -110,8 +110,8 @@ BF.df1B.reactive <- renderText({
     c(
       paste0(switch(rv$H1hyp,
                     "H1.diff0"    = "$\\mathcal{H}_0: \\delta=0\\quad\\text{vs}\\quad",
-                    "H1.larger0"  = paste0("$\\mathcal{H}_1: \\delta\\leq 0\\quad\\text{vs}\\quad"),
-                    "H1.smaller0" = paste0("$\\mathcal{H}_1: \\delta\\geq 0\\quad\\text{vs}\\quad"),
+                    "H1.larger0"  = paste0("$\\mathcal{H}_0: \\delta\\leq 0\\quad\\text{vs}\\quad"),
+                    "H1.smaller0" = paste0("$\\mathcal{H}_0: \\delta\\geq 0\\quad\\text{vs}\\quad"),
                     "H1.point"    = "$\\mathcal{H}_0: \\delta=0\\quad\\text{vs}\\quad"), 
              switch(rv$H1hyp,
                     "H1.diff0"    = "\\mathcal{H}_1: \\delta\\not=0$",
