@@ -81,14 +81,15 @@ output$ttestB <- function() {
     check.names = FALSE)
   colnames(tab) <- NULL
   
-  tab %>%
-    knitr::kable("html", escape = FALSE, align = 'l') %>%
-    row_spec(1, extra_css = "border-top: 2px solid; padding: 3px;") %>%
-    row_spec(2, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-    row_spec(3, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-    row_spec(4, extra_css = "border-top: 1px solid white; padding: 3px;") %>%
-    row_spec(5, extra_css = "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px;", background = "#005E3C1A") %>%
-    kable_styling(full_width = FALSE)
+  tbl_html(
+    tab, align = "l",
+    row_css    = c(
+      "border-top: 2px solid; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-top: 1px solid white; padding: 3px;",
+      "border-bottom: 2px solid; border-top: 1px solid white; padding: 3px; background-color: #005E3C1A;")
+  )
 }
 
 output$ttest.crit <- renderPlot({
