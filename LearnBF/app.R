@@ -1213,7 +1213,7 @@ server <- function(input, output, session) {
     updateNumericInput(session, 'n1',    value = rv$n1);    updateNumericInput(session, 'n1.tab2',    value = rv$n1)
     updateNumericInput(session, 'mean2', value = rv$mean2); updateNumericInput(session, 'mean2.tab2', value = rv$mean2)
     updateNumericInput(session, 'sd2',   value = rv$sd2);   updateNumericInput(session, 'sd2.tab2',   value = rv$sd2)
-    updateNumericInput(session, 'n1',    value = rv$n2);    updateNumericInput(session, 'n2.tab2',    value = rv$n2)
+    updateNumericInput(session, 'n2',    value = rv$n2);    updateNumericInput(session, 'n2.tab2',    value = rv$n2)
     updateNumericInput(session, 'H1hyp',        value = rv$H1hyp)
     updateNumericInput(session, 'H1pointslide', value = rv$H1pointslide)
     updateNumericInput(session, 'prior',        value = rv$prior)
